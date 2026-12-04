@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="_">
+      <UniqueIdentifier>{61a1ba4f-42c8-4640-b95a-5ae4c777883e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="_\resource">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="_\root">
+      <UniqueIdentifier>{a945331b-8b79-4758-8b23-a0584a2dd29a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="action">
+      <UniqueIdentifier>{f875152e-54f8-4aed-ac7e-4b9892c39b70}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h">
+      <Filter>_</Filter>
+    </ClInclude>
+    <ClInclude Include="app.hpp" />
+    <ClInclude Include="app_interface.hpp" />
+    <ClInclude Include="config_io.hpp" />
+    <ClInclude Include="debug.hpp" />
+    <ClInclude Include="hive.hpp" />
+    <ClInclude Include="hook.hpp" />
+    <ClInclude Include="main_window.hpp" />
+    <ClInclude Include="utils.hpp" />
+    <ClInclude Include="version.hpp">
+      <Filter>_</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>_\resource</Filter>
+    </ClInclude>
+    <ClInclude Include="action\copy.hpp">
+      <Filter>action</Filter>
+    </ClInclude>
+    <ClInclude Include="action\save.hpp">
+      <Filter>action</Filter>
+    </ClInclude>
+    <ClInclude Include="action\save_layer.hpp">
+      <Filter>action</Filter>
+    </ClInclude>
+    <ClInclude Include="gdiplus.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <Filter>_</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>_</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\CONTRIBUTING.md">
+      <Filter>_\root</Filter>
+    </None>
+    <None Include="..\..\CREDITS.md">
+      <Filter>_\root</Filter>
+    </None>
+    <None Include="..\..\README.md">
+      <Filter>_\root</Filter>
+    </None>
+    <None Include="..\..\.gitattributes">
+      <Filter>_\root</Filter>
+    </None>
+    <None Include="..\..\.gitignore">
+      <Filter>_\root</Filter>
+    </None>
+    <None Include="..\..\LICENSE">
+      <Filter>_\root</Filter>
+    </None>
+    <None Include="main.def">
+      <Filter>_</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resource.rc">
+      <Filter>_\resource</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>
