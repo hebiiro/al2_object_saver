@@ -15,14 +15,14 @@ namespace apn::object_saver::action
 		//
 		// 指定された形式でクリップボードデータをセットします。
 		//
-		inline static void set_clipboard_data(
+		inline static BOOL set_clipboard_data(
 			const void* buffer, int width, int height, int pitch,
 			BOOL flag_has_alpha, const CLSID* clsid, UINT clipboard_format, ULONG nb_skip_bytes)
 		{
 			// ストリームを作成します。
 			ComPtr<IStream> stream;
 			auto hr = ::CreateStreamOnHGlobal(nullptr, FALSE, &stream);
-			if (!stream) return (void)error(L"ストリームの作成に失敗しました");
+			if (!stream) return error(L"ストリームの作成に失敗しました"), FALSE;
 
 			// 映像データをストリームに書き込みます。
 			{
@@ -35,8 +35,8 @@ namespace apn::object_saver::action
 				// 書き込みに失敗した場合は
 				if (status != S_OK)
 				{
-					// エラーメッセージを表示します。
-					return (void)error(L"ストリームへの書き込みに失敗しました");
+					// エラーメッセージを表示してFALSEを返します。
+					return error(L"ストリームへの書き込みに失敗しました"), FALSE;
 				}
 			}
 
@@ -69,7 +69,7 @@ namespace apn::object_saver::action
 			// グローバルメモリを取得します。
 			auto handle = HGLOBAL {};
 			hr = ::GetHGlobalFromStream(stream.Get(), &handle);
-			if (!handle) return (void)error(L"グローバルメモリの取得に失敗しました");
+			if (!handle) return error(L"グローバルメモリの取得に失敗しました"), FALSE;
 
 			// クリップボードにセットします。
 			if (!::SetClipboardData(clipboard_format, handle))
@@ -78,9 +78,11 @@ namespace apn::object_saver::action
 				// グローバルメモリのハンドルを解放します。
 				::GlobalFree(handle);
 
-				// エラーメッセージを表示します。
-				return (void)error(L"クリップボードにアクセスできませんでした");
+				// エラーメッセージを表示してFALSEを返します。
+				return error(L"クリップボードにアクセスできませんでした"), FALSE;
 			}
+
+			return TRUE;
 		}
 
 		//
@@ -123,12 +125,12 @@ namespace apn::object_saver::action
 				if (!::EmptyClipboard()) return (void)error(L"クリップボードの消去に失敗しました");
 
 				// DIB形式でクリップボードにコピーします。
-				set_clipboard_data(buffer, width, height, pitch,
-					p->flag_has_alpha, &__uuidof(encoder_t::k_bmp), CF_DIB, 14);
+				if (!set_clipboard_data(buffer, width, height, pitch,
+					p->flag_has_alpha, &__uuidof(encoder_t::k_bmp), CF_DIB, 14)) return;
 
 				// PNG形式でクリップボードにコピーします。
-				set_clipboard_data(buffer, width, height, pitch,
-					p->flag_has_alpha, &__uuidof(encoder_t::k_png), CF_PNG, 0);
+				if (!set_clipboard_data(buffer, width, height, pitch,
+					p->flag_has_alpha, &__uuidof(encoder_t::k_png), CF_PNG, 0)) return;
 
 				// CF_DIBV5形式でクリップボードにコピーします。
 				{
